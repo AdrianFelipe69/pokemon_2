@@ -7,7 +7,7 @@ const msgErro = document.getElementById('msgErro');
 function realizarBusca (){
 
 
-    const nome = campoBusca.Value.toLocaleUpperCase().trim();
+    const nome = campoBusca.value.toLocaleUpperCase().trim();
 
 
     if (nome === ""){
@@ -16,27 +16,40 @@ function realizarBusca (){
     }
 
 
-    const url = `https://pokeapi.co/api/v2/pokemon${nome}`;
+    const url = `https://pokeapi.co/api/v2/pokemon/${nome}`;
 
 
     fetch(url)
-    .then(Response =>{
+    .then(Response => {
         if(!Response.ok){
             throw new Error('pokémon inexistente');
         }
         return Response.json();
     })
-    .then(data =>{
-        msgErro.classList.add('d-none')
-    })
-
-
-    document.getElementById('pokeNone').textContent = data.name;
+    .then(data => {
+        msgErro.classList.add('d-none');
+ 
+   
+    document.getElementById('pokeNome').textContent = data.name;
     document.getElementById('pokeId').textContent = data.id;
-    document.getElementById('pokeAltura').textContent = data.heigth;
-    document.getElementById('pokePeso').textContent = data.weidght;
+    document.getElementById('pokeAltura').textContent = data.height;
+    document.getElementById('pokePeso').textContent = data.weight;
     document.getElementById('pokeTipo').textContent = data.types[0].type.name;
-    document.getElementById('pokeImg').scr = data.sprites.front_default;
+    document.getElementById('pokeImg').src = data.sprites.front_default;
+
+    resultadoArea.classList.remove('d-none');
+  })
+    .catch(error => {
+     console.error("Erro na Busca:", error);
+     resultadoArea.classList.add('d-none');
+     msgErro.classList.remove('d-none');
+    });
 }
 
+btnBuscar.addEventListener('click', realizarBusca);
 
+campoBusca.addEventListener('keypress', (e)=>{
+    if (e.key === 'Enter'){
+        realizarBusca();
+    }
+});
